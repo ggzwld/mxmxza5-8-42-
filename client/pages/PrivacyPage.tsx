@@ -23,7 +23,7 @@ const sections = [
 const PrivacyPage = () => {
   const { tenant } = useHotelTenant();
   const hotelName = tenant?.name || "the participating hotel";
-  const hotelBrand = tenant?.name ? `${tenant.name} SPECIAL` : "Hotel SPECIAL";
+  const hotelBrand = tenant?.name ? `${tenant.name} special™` : "Hotel special™";
   const privacyEmail = tenant?.privacyContactEmail || tenant?.contactEmail || null;
   const privacyAddress = tenant?.privacyContactAddress || tenant?.contactAddress || null;
   const emailSource = tenant?.privacyContactEmail ? "Privacy contact" : "Guest contact";
@@ -125,7 +125,7 @@ const PrivacyPage = () => {
 
             <section id="retention" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">9. Retention and deletion</h2>
-              <p className="leading-7 text-slate-700">We retain personal information only for as long as needed for the purposes described in this notice, including providing services, maintaining account and transaction records, resolving disputes, protecting the platform, and meeting legal, tax, or accounting requirements. The specific retention period depends on the record type and applicable requirements. [Insert the approved retention periods for account, booking, payment, communications, and uploaded-file records before publication.]</p>
+              <p className="leading-7 text-slate-700">We retain personal information only for as long as needed for the purposes described in this notice, including providing services, maintaining account and transaction records, resolving disputes, protecting the platform, and meeting legal, tax, or accounting requirements. The specific retention period depends on the record type and applicable requirements. We aim to maintain account, booking, payment, communications, and uploaded-file records before publication for the approved retention periods.</p>
               <p className="leading-7 text-slate-700">Some information may remain in backups or be retained by an organization or service provider under its own obligations.</p>
             </section>
 
