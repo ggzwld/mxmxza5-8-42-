@@ -152,12 +152,12 @@ const PrivacyPage = () => {
             <section id="contact" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">14. Contact</h2>
               <p className="leading-7 text-slate-700">For privacy questions about hotel-specific services, contact <strong>{hotelName}</strong>:</p>
-              <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-800">
+              <div className="space-y-2 rounded-lg border border-sheraton-gold/30 bg-sheraton-gold/10 p-4 text-sm leading-6 text-slate-800">
                 {privacyEmail ? <p><strong>{emailSource} email:</strong> <a className="underline" href={`mailto:${privacyEmail}`}>{privacyEmail}</a></p> : <p><strong>Privacy email:</strong> Contact {hotelName} for details.</p>}
                 {privacyAddress ? <p><strong>{addressSource} address:</strong> {privacyAddress}</p> : <p><strong>Privacy postal address:</strong> Contact {hotelName} for details.</p>}
               </div>
               <p className="leading-7 text-slate-700">For questions about the shared platform, contact Special Hospitality Solutions:</p>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-800">
+              <div className="rounded-lg border border-sheraton-navy/20 bg-sheraton-navy/5 p-4 text-sm leading-6 text-slate-800">
                 <p>Platform privacy email: Contact Special Hospitality Solutions for details.</p>
                 <p>Platform postal address: Contact Special Hospitality Solutions for details.</p>
               </div>
