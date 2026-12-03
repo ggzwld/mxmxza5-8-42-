@@ -67,7 +67,7 @@ const Footer = () => {
               <div className="flex flex-col">
                 <span className="text-xl font-bold">{tenant?.name || "Hotel"}</span>
                 <span className="text-xs text-sheraton-gold font-medium tracking-wide">
-                  HOTELPASS
+                  SPECIAL
                 </span>
               </div>
             </Link>

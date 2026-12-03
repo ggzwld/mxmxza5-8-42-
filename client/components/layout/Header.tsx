@@ -454,7 +454,7 @@ const Header = () => {
                 {tenant?.name || "Hotel"}
               </span>
               <span className="text-xs text-sheraton-gold font-medium tracking-wide">
-                HOTELPASS
+                SPECIAL
               </span>
             </div>
           </Link>
@@ -551,7 +551,7 @@ const Header = () => {
                   {tenant?.name || "Hotel"}
                 </span>
                 <span className="text-xs text-sheraton-gold font-medium tracking-wide">
-                  HOTELPASS
+                  SPECIAL
                 </span>
               </div>
             </Link>
