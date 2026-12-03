@@ -9,6 +9,8 @@ export type HotelTenant = {
   contactPhone: string | null;
   contactEmail: string | null;
   contactAddress: string | null;
+  privacyContactEmail: string | null;
+  privacyContactAddress: string | null;
   staffContactPhone: string | null;
   staffContactEmail: string | null;
   staffContactAddress: string | null;

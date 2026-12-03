@@ -10,6 +10,8 @@ export type ResolvedHotelTenant = {
   contactPhone: string | null;
   contactEmail: string | null;
   contactAddress: string | null;
+  privacyContactEmail: string | null;
+  privacyContactAddress: string | null;
   staffContactPhone: string | null;
   staffContactEmail: string | null;
   staffContactAddress: string | null;
@@ -26,6 +28,8 @@ type TenantRow = {
   contact_phone: string | null;
   contact_email: string | null;
   contact_address: string | null;
+  privacy_contact_email: string | null;
+  privacy_contact_address: string | null;
   staff_contact_phone: string | null;
   staff_contact_email: string | null;
   staff_contact_address: string | null;
@@ -94,12 +98,14 @@ export const resolveRequestHotelTenant = async (request: Request): Promise<Resol
       contact_phone: string | null;
       contact_email: string | null;
       contact_address: string | null;
+      privacy_contact_email: string | null;
+      privacy_contact_address: string | null;
       staff_contact_phone: string | null;
       staff_contact_email: string | null;
       staff_contact_address: string | null;
       books_organizations: { hotel_classification: number | null } | null;
     }>>(
-      `hotel_tenant_settings?organization_id=eq.${encodeURIComponent(previewOrganizationId)}&is_active=eq.true&select=organization_id,display_name,logo_url,primary_color,accent_color,contact_phone,contact_email,contact_address,staff_contact_phone,staff_contact_email,staff_contact_address,books_organizations(hotel_classification)&limit=1`,
+      `hotel_tenant_settings?organization_id=eq.${encodeURIComponent(previewOrganizationId)}&is_active=eq.true&select=organization_id,display_name,logo_url,primary_color,accent_color,contact_phone,contact_email,contact_address,privacy_contact_email,privacy_contact_address,staff_contact_phone,staff_contact_email,staff_contact_address,books_organizations(hotel_classification)&limit=1`,
     );
     const previewTenant = previewTenants[0];
     if (!previewTenant) throw new Error("Builder preview hotel is not active");
@@ -113,6 +119,8 @@ export const resolveRequestHotelTenant = async (request: Request): Promise<Resol
       contactPhone: previewTenant.contact_phone,
       contactEmail: previewTenant.contact_email,
       contactAddress: previewTenant.contact_address,
+      privacyContactEmail: previewTenant.privacy_contact_email,
+      privacyContactAddress: previewTenant.privacy_contact_address,
       staffContactPhone: previewTenant.staff_contact_phone,
       staffContactEmail: previewTenant.staff_contact_email,
       staffContactAddress: previewTenant.staff_contact_address,
@@ -142,6 +150,8 @@ export const resolveRequestHotelTenant = async (request: Request): Promise<Resol
     contactPhone: tenant.contact_phone,
     contactEmail: tenant.contact_email,
     contactAddress: tenant.contact_address,
+    privacyContactEmail: tenant.privacy_contact_email,
+    privacyContactAddress: tenant.privacy_contact_address,
     staffContactPhone: tenant.staff_contact_phone,
     staffContactEmail: tenant.staff_contact_email,
     staffContactAddress: tenant.staff_contact_address,
@@ -518,6 +528,8 @@ export const saveHotelContactDetails: RequestHandler = async (request, response)
       contact_phone: optionalContactText(body.phone, 40, contactPhonePattern),
       contact_email: optionalContactText(body.email, 320, contactEmailPattern),
       contact_address: optionalContactText(body.address, 300),
+      privacy_contact_email: optionalContactText(body.privacyEmail, 320, contactEmailPattern),
+      privacy_contact_address: optionalContactText(body.privacyAddress, 300),
       staff_contact_phone: optionalContactText(body.staffPhone, 40, contactPhonePattern),
       staff_contact_email: optionalContactText(body.staffEmail, 320, contactEmailPattern),
       staff_contact_address: optionalContactText(body.staffAddress, 300),

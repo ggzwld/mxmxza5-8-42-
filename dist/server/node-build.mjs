@@ -57,6 +57,8 @@ const resolveRequestHotelTenant = async (request) => {
     contactPhone: tenant.contact_phone,
     contactEmail: tenant.contact_email,
     contactAddress: tenant.contact_address,
+    privacyContactEmail: tenant.privacy_contact_email,
+    privacyContactAddress: tenant.privacy_contact_address,
     staffContactPhone: tenant.staff_contact_phone,
     staffContactEmail: tenant.staff_contact_email,
     staffContactAddress: tenant.staff_contact_address,
@@ -385,6 +387,8 @@ const saveHotelContactDetails = async (request, response) => {
       contact_phone: optionalContactText(body.phone, 40, contactPhonePattern),
       contact_email: optionalContactText(body.email, 320, contactEmailPattern),
       contact_address: optionalContactText(body.address, 300),
+      privacy_contact_email: optionalContactText(body.privacyEmail, 320, contactEmailPattern),
+      privacy_contact_address: optionalContactText(body.privacyAddress, 300),
       staff_contact_phone: optionalContactText(body.staffPhone, 40, contactPhonePattern),
       staff_contact_email: optionalContactText(body.staffEmail, 320, contactEmailPattern),
       staff_contact_address: optionalContactText(body.staffAddress, 300)
