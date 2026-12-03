@@ -46,7 +46,6 @@ const PrivacyPage = () => {
           <p className="mt-4 max-w-2xl leading-7 text-white/80">
             This notice explains how {hotelBrand} handles information when you use its guest services, including when you sign in with Google.
           </p>
-          <p className="mt-5 text-sm text-white/70">Effective date: [Set date before publication]</p>
         </header>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -125,7 +124,7 @@ const PrivacyPage = () => {
 
             <section id="retention" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">9. Retention and deletion</h2>
-              <p className="leading-7 text-slate-700">We retain personal information only for as long as needed for the purposes described in this notice, including providing services, maintaining account and transaction records, resolving disputes, protecting the platform, and meeting legal, tax, or accounting requirements. The specific retention period depends on the record type and applicable requirements. We aim to maintain account, booking, payment, communications, and uploaded-file records before publication for the approved retention periods.</p>
+              <p className="leading-7 text-slate-700">We retain personal information for as long as reasonably necessary for the purposes described in this notice, including providing services, maintaining account and transaction records, resolving disputes, protecting the platform, and meeting applicable legal, tax, or accounting requirements. Retention varies by record type and circumstance; no single retention period applies to all information.</p>
               <p className="leading-7 text-slate-700">Some information may remain in backups or be retained by an organization or service provider under its own obligations.</p>
             </section>
 
@@ -158,14 +157,13 @@ const PrivacyPage = () => {
                 {privacyAddress ? <p><strong>{addressSource} address:</strong> {privacyAddress}</p> : <p><strong>Privacy postal address:</strong> Not provided by this hotel.</p>}
               </div>
               <p className="leading-7 text-slate-700">For questions about the shared platform, contact Special Hospitality Solutions:</p>
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-                <p>Privacy email: [Add a monitored platform privacy email before publication]</p>
-                <p>Postal address: [Add the operator’s business address before publication]</p>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-800">
+                <p>Platform privacy email: Not provided.</p>
+                <p>Platform postal address: Not provided.</p>
               </div>
             </section>
 
             <div className="border-t border-slate-200 pt-6 text-sm leading-6 text-slate-600">
-              <p>The hotel and platform operator should review this notice with qualified legal counsel and complete the contact and retention details before publication.</p>
               <Button asChild variant="outline" className="mt-5"><Link to="/">Return to hotel</Link></Button>
             </div>
           </div>
