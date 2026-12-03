@@ -63,8 +63,8 @@ const PrivacyPage = () => {
           <div className="min-w-0 space-y-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
             <section id="scope" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">1. About {hotelName} and this notice</h2>
-              <p className="leading-7 text-slate-700">This guest-facing service is provided in the name of <strong>{hotelName}</strong> using shared platform technology operated by <strong>Special Hospitality Solutions</strong>. This page explains information practices across the platform while showing contact details for the hotel website you are visiting.</p>
-              <p className="leading-7 text-slate-700">{hotelName} provides or arranges hotel-specific services and may access information needed to deliver them. Special Hospitality Solutions operates the shared technology and related platform services. The parties’ legal responsibilities depend on the information and activity involved and on their arrangements; this notice does not assign a legal controller, processor, or joint-controller status that has not been confirmed.</p>
+              <p className="leading-7 text-slate-700">The hotel whose website you are visiting is the guest-facing provider of the hotel services offered there. Those services use shared platform technology operated by <strong>Special Hospitality Solutions</strong>. This notice explains the information practices relevant to the hotel experience and the shared platform.</p>
+              <p className="leading-7 text-slate-700">{hotelName} provides or arranges hotel-specific services and may access information needed to deliver them. Special Hospitality Solutions operates the shared technology and related platform services. The organizations may handle information for different purposes depending on the feature and their arrangements. For questions about a hotel service, contact the hotel; for platform-account questions, contact Special Hospitality Solutions.</p>
               <p className="leading-7 text-slate-700">The shared platform may serve multiple hotels. The hotel name and contacts shown here are resolved from the active hotel website; they do not change the centrally configured Google sign-in application.</p>
             </section>
 
@@ -84,9 +84,9 @@ const PrivacyPage = () => {
 
             <section id="google" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">3. Google sign-in</h2>
-              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns account information to the shared platform used by {hotelName}. The platform uses basic profile information, such as your name, email address, and profile image, to sign you in and create or complete your account.</p>
-              <p className="leading-7 text-slate-700">The exact Google permissions are controlled by the Google and Supabase project configuration and should be checked there. This policy does not state that the platform accesses Gmail, Drive, contacts, or other Google content. Google sign-in data is used for authentication and the account/profile purposes described here, not sold or used for targeted advertising.</p>
-              <p className="leading-7 text-slate-700">The shared Google sign-in application is named “HotelPass” and is used across participating hotels. This name identifies the shared sign-in application, not the hotel you are visiting. Google’s sign-in screen and privacy-policy link are configured centrally and may not display the hotel-specific context shown on this page; the permissions requested are determined by the Google and Supabase configuration.</p>
+              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns basic account information, such as your name, email address, and profile image when available, to the shared platform used by {hotelName}. The platform uses this information to sign you in and create or update your account.</p>
+              <p className="leading-7 text-slate-700">The permissions requested are shown in Google's sign-in flow. Information received through Google sign-in is used for authentication and the account purposes described here; it is not used for targeted advertising or sold.</p>
+              <p className="leading-7 text-slate-700">The shared Google sign-in application is named “HotelSpecial” and is used across participating hotels. This name identifies the shared sign-in application, not the hotel you are visiting. Google’s sign-in screen and privacy-policy link are configured centrally and may not display the hotel-specific context shown on this page.</p>
             </section>
 
             <section id="use" className="scroll-mt-8 space-y-3">
@@ -97,9 +97,21 @@ const PrivacyPage = () => {
 
             <section id="sharing" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">5. Sharing and service providers</h2>
-              <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers that support enabled features such as account authentication, cloud hosting and storage, communications, payment processing, media delivery, and accounting or business operations.</p>
-              <p className="leading-7 text-slate-700">Information may also be disclosed when required by law, to protect people or the platform, or in connection with a relevant business transfer. Which providers receive information depends on the feature and tenant configuration. Provider contracts, processing terms, and data locations must be confirmed separately; the application code alone does not establish them.</p>
-              <p className="leading-7 text-slate-700">The platform is not described as selling personal information or using it for targeted advertising.</p>
+              <div className="space-y-3">
+                <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers that support the features you use. Depending on the feature, these providers include:</p>
+                <ul className="list-disc space-y-2 pl-6 leading-7 text-slate-700">
+                  <li><strong>Supabase</strong> for account authentication and application data services.</li>
+                  <li><strong>Google</strong> for Google sign-in.</li>
+                  <li><strong>Flutterwave</strong> for payment processing.</li>
+                  <li><strong>Brevo</strong> for email delivery.</li>
+                  <li><strong>Firebase</strong> for selected backend processing.</li>
+                  <li><strong>Backblaze B2</strong> for uploaded file storage.</li>
+                  <li><strong>Mux</strong> for video delivery.</li>
+                </ul>
+                <p className="leading-7 text-slate-700">A provider receives information only in connection with the feature it supports; not every provider receives every type of information.</p>
+              </div>
+              <p className="leading-7 text-slate-700">Information may also be disclosed when required by law, to protect people or the platform, or in connection with a business transfer. Providers may process information under their own terms and in locations that vary by service.</p>
+              <p className="leading-7 text-slate-700">We do not sell personal information or use it for targeted advertising.</p>
             </section>
 
             <section id="visibility" className="scroll-mt-8 space-y-3">
@@ -111,24 +123,24 @@ const PrivacyPage = () => {
             <section id="payments" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">7. Payments and financial records</h2>
               <p className="leading-7 text-slate-700">For enabled payment features, the platform may store transaction references, amounts, currency, status, invoice details, and related booking, order, tax, or accounting records. Payment information needed to complete a transaction may be sent to the provider identified in that payment flow. Business features may also maintain payout, withholding, foreign-exchange, or accounting records.</p>
-              <p className="leading-7 text-slate-700">Payment methods vary by feature. The application code reviewed does not establish that full card numbers or security codes are stored by the platform. Consult the payment provider’s notice for its handling of payment information.</p>
+              <p className="leading-7 text-slate-700">Payment methods and providers vary by feature. Payment credentials are handled through the payment flow and its provider; do not send card security codes or payment credentials through messages, complaints, or other free-text fields. Consult the provider’s privacy notice for details about its handling of payment information.</p>
             </section>
 
             <section id="storage" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">8. Browser storage</h2>
-              <p className="leading-7 text-slate-700">The platform uses browser storage for functions such as session or checkout continuity, tenant and theme preferences, and interface state. A component also writes a cookie for sidebar state. Supabase authentication may store session information in the browser based on the active client configuration. These technologies support requested platform functionality.</p>
-              <p className="leading-7 text-slate-700">No analytics or advertising tracking SDK was found in the application code reviewed. Restricting storage or cookies may prevent sign-in, booking access, or other features from working.</p>
+              <p className="leading-7 text-slate-700">The platform uses browser storage and cookies to support sign-in, checkout continuity, hotel preferences, and interface settings. Restricting these technologies may prevent some features from working.</p>
+              <p className="leading-7 text-slate-700">We do not use analytics or advertising cookies.</p>
             </section>
 
             <section id="retention" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">9. Retention and deletion</h2>
-              <p className="leading-7 text-slate-700">Information is retained as needed to provide services, maintain account and transaction history, resolve disputes, protect the platform, and meet legal, tax, or accounting obligations. Retention periods vary by record type and organization. A complete retention schedule, backup-deletion process, and self-service account deletion process have not been verified, so no specific deletion timeline is promised here.</p>
+              <p className="leading-7 text-slate-700">We retain personal information only for as long as needed for the purposes described in this notice, including providing services, maintaining account and transaction records, resolving disputes, protecting the platform, and meeting legal, tax, or accounting requirements. The specific retention period depends on the record type and applicable requirements. [Insert the approved retention periods for account, booking, payment, communications, and uploaded-file records before publication.]</p>
               <p className="leading-7 text-slate-700">Some information may remain in backups or be retained by an organization or service provider under its own obligations.</p>
             </section>
 
             <section id="security" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">10. Security</h2>
-              <p className="leading-7 text-slate-700">Technical and organizational measures are intended to protect information against unauthorized access, loss, alteration, or misuse. No service or transmission method can be guaranteed completely secure. Specific security controls and incident procedures depend on the production configuration.</p>
+              <p className="leading-7 text-slate-700">We take reasonable measures to protect personal information against unauthorized access, loss, alteration, or misuse. No method of transmission or storage is completely secure.</p>
             </section>
 
             <section id="rights" className="scroll-mt-8 space-y-3">
@@ -139,7 +151,7 @@ const PrivacyPage = () => {
 
             <section id="children" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">12. Children</h2>
-              <p className="leading-7 text-slate-700">The platform is not designed for children to create accounts independently. A parent, guardian, or booking organizer may provide information about a child when arranging a stay or event. The participating hotel should apply the age-related requirements relevant to the service it provides.</p>
+              <p className="leading-7 text-slate-700">The platform is not intended for children to create accounts independently. A parent, guardian, or booking organizer may provide a child’s information when arranging a stay or event. The hotel’s age-related requirements may apply to the services it provides.</p>
             </section>
 
             <section id="changes" className="scroll-mt-8 space-y-3">
@@ -154,11 +166,15 @@ const PrivacyPage = () => {
                 {privacyEmail ? <p><strong>{emailSource} email:</strong> <a className="underline" href={`mailto:${privacyEmail}`}>{privacyEmail}</a></p> : <p><strong>Privacy email:</strong> Not provided by this hotel.</p>}
                 {privacyAddress ? <p><strong>{addressSource} address:</strong> {privacyAddress}</p> : <p><strong>Privacy postal address:</strong> Not provided by this hotel.</p>}
               </div>
-              <p className="leading-7 text-slate-700">The shared platform technology is operated by Special Hospitality Solutions. The operator’s privacy contact details must be added to the platform’s public support information before this notice is treated as complete.</p>
+              <p className="leading-7 text-slate-700">For questions about the shared platform, contact Special Hospitality Solutions:</p>
+              <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+                <p>Privacy email: [Add a monitored platform privacy email before publication]</p>
+                <p>Postal address: [Add the operator’s business address before publication]</p>
+              </div>
             </section>
 
             <div className="border-t border-slate-200 pt-6 text-sm leading-6 text-slate-600">
-              <p>This policy reflects application behavior reviewed to date. The platform operator and each participating hotel should confirm their actual responsibilities, live authentication and provider settings, retention practices, jurisdiction-specific requirements, and contact channels with qualified legal counsel before relying on this notice as final.</p>
+              <p>The hotel and platform operator should review this notice with qualified legal counsel and complete the contact and retention details before publication.</p>
               <Button asChild variant="outline" className="mt-5"><Link to="/">Return to hotel</Link></Button>
             </div>
           </div>
