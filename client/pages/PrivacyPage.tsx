@@ -4,7 +4,7 @@ import { Button } from "../components/ui/button";
 import { useHotelTenant } from "../lib/hotelTenant";
 
 const sections = [
-  { id: "scope", title: "1. About HotelPass and this notice" },
+  { id: "scope", title: "1. About this notice" },
   { id: "information", title: "2. Information handled" },
   { id: "google", title: "3. Google sign-in" },
   { id: "use", title: "4. How information is used" },
@@ -40,10 +40,10 @@ const PrivacyPage = () => {
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sheraton-gold">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">HotelPass · {hotelName}</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">{hotelName}</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/80">
-            This notice explains how information is handled when you use HotelPass services provided for {hotelName}, including when you sign in with Google.
+            This notice explains how {hotelName} handles information when you use its guest services, including when you sign in with Google.
           </p>
           <p className="mt-5 text-sm text-white/70">Effective date: [Set date before publication]</p>
         </header>
@@ -62,10 +62,10 @@ const PrivacyPage = () => {
 
           <div className="min-w-0 space-y-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
             <section id="scope" className="scroll-mt-8 space-y-3">
-              <h2 className="text-xl font-semibold text-slate-950">1. About HotelPass and this notice</h2>
-              <p className="leading-7 text-slate-700"><strong>HotelPass</strong> is a guest-facing service platform operated by <strong>Special Hospitality Solutions</strong> and configured for participating hotels and organizations. This page provides a common description of HotelPass and displays contact details for the hotel associated with the website you are visiting: <strong>{hotelName}</strong>.</p>
-              <p className="leading-7 text-slate-700">Special Hospitality Solutions provides the platform technology and related services. {hotelName} provides or arranges hotel-specific services and may access information needed to deliver those services. The parties’ legal responsibilities can depend on the information and activity involved and on their arrangements. This policy describes the operational context but does not assign a legal controller, processor, or joint-controller status that has not been confirmed.</p>
-              <p className="leading-7 text-slate-700">The same HotelPass platform may serve multiple hotels. The hotel name and contact details on this page are resolved from the active hotel website; they do not change the shared Google sign-in application or the platform operator’s identity.</p>
+              <h2 className="text-xl font-semibold text-slate-950">1. About {hotelName} and this notice</h2>
+              <p className="leading-7 text-slate-700">This guest-facing service is provided in the name of <strong>{hotelName}</strong> using shared platform technology operated by <strong>Special Hospitality Solutions</strong>. This page explains information practices across the platform while showing contact details for the hotel website you are visiting.</p>
+              <p className="leading-7 text-slate-700">{hotelName} provides or arranges hotel-specific services and may access information needed to deliver them. Special Hospitality Solutions operates the shared technology and related platform services. The parties’ legal responsibilities depend on the information and activity involved and on their arrangements; this notice does not assign a legal controller, processor, or joint-controller status that has not been confirmed.</p>
+              <p className="leading-7 text-slate-700">The shared platform may serve multiple hotels. The hotel name and contacts shown here are resolved from the active hotel website; they do not change the centrally configured Google sign-in application.</p>
             </section>
 
             <section id="information" className="scroll-mt-8 space-y-3">
@@ -84,9 +84,9 @@ const PrivacyPage = () => {
 
             <section id="google" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">3. Google sign-in</h2>
-              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns account information to HotelPass. The application uses basic profile information, such as your name, email address, and profile image, to sign you in and create or complete your HotelPass profile.</p>
-              <p className="leading-7 text-slate-700">The exact Google permissions are controlled by the Google and Supabase project configuration and should be checked in that configuration. This policy does not state that HotelPass accesses Gmail, Drive, contacts, or other Google content. Google sign-in data is used for authentication and account/profile purposes described here, not sold or used for targeted advertising.</p>
-              <p className="leading-7 text-slate-700">The shared sign-in application may be used across participating hotels. Google’s sign-in screen branding and its privacy-policy link are configured centrally and may not display the hotel-specific context shown on this page.</p>
+              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns account information to the shared platform used by {hotelName}. The platform uses basic profile information, such as your name, email address, and profile image, to sign you in and create or complete your account.</p>
+              <p className="leading-7 text-slate-700">The exact Google permissions are controlled by the Google and Supabase project configuration and should be checked there. This policy does not state that the platform accesses Gmail, Drive, contacts, or other Google content. Google sign-in data is used for authentication and the account/profile purposes described here, not sold or used for targeted advertising.</p>
+              <p className="leading-7 text-slate-700">The shared sign-in application may be used across participating hotels. If its centrally configured Google app name is “HotelPass,” that is the shared sign-in label, not a different hotel name; the name and permissions shown to you depend on the live Google configuration. Google’s sign-in screen and privacy-policy link are configured centrally and may not display the hotel-specific context shown on this page.</p>
             </section>
 
             <section id="use" className="scroll-mt-8 space-y-3">
@@ -99,7 +99,7 @@ const PrivacyPage = () => {
               <h2 className="text-xl font-semibold text-slate-950">5. Sharing and service providers</h2>
               <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers required for enabled features. Application code references Supabase for authentication and database services; Google for sign-in; Flutterwave for payment flows; Brevo for email delivery; Firebase-hosted functions for backend workflows; Backblaze B2 for file storage; Mux for video playback; and Zoho Books or connected accounting services where configured.</p>
               <p className="leading-7 text-slate-700">Information may also be disclosed when required by law, to protect people or the platform, or in connection with a relevant business transfer. Which providers receive information depends on the feature and tenant configuration. Provider contracts, processing terms, and data locations must be confirmed separately; the application code alone does not establish them.</p>
-              <p className="leading-7 text-slate-700">We do not describe HotelPass as selling personal information or using it for targeted advertising.</p>
+              <p className="leading-7 text-slate-700">The platform is not described as selling personal information or using it for targeted advertising.</p>
             </section>
 
             <section id="visibility" className="scroll-mt-8 space-y-3">
@@ -116,7 +116,7 @@ const PrivacyPage = () => {
 
             <section id="storage" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">8. Browser storage</h2>
-              <p className="leading-7 text-slate-700">HotelPass uses browser storage for functions such as session or checkout continuity, tenant and theme preferences, and interface state. A component also writes a cookie for sidebar state. Supabase authentication may store session information in the browser based on the active client configuration. These technologies support requested platform functionality.</p>
+              <p className="leading-7 text-slate-700">The platform uses browser storage for functions such as session or checkout continuity, tenant and theme preferences, and interface state. A component also writes a cookie for sidebar state. Supabase authentication may store session information in the browser based on the active client configuration. These technologies support requested platform functionality.</p>
               <p className="leading-7 text-slate-700">No analytics or advertising tracking SDK was found in the application code reviewed. Restricting storage or cookies may prevent sign-in, booking access, or other features from working.</p>
             </section>
 
@@ -134,17 +134,17 @@ const PrivacyPage = () => {
             <section id="rights" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">11. Your choices and requests</h2>
               <p className="leading-7 text-slate-700">Depending on your location and the organization responsible for the information, applicable law may give you rights to request access, correction, deletion, or a copy of personal information, or to object to or restrict certain processing. You may manage some profile details in the platform. Newsletter recipients can unsubscribe using the link in the email.</p>
-              <p className="leading-7 text-slate-700">For information related to your stay or services at {hotelName}, contact the hotel using the details below. For account or platform questions, contact HotelPass through the platform operator’s published support channel. A request may require identity verification; applicable rights and response periods depend on the circumstances and relevant law.</p>
+              <p className="leading-7 text-slate-700">For information related to your stay or services at {hotelName}, contact the hotel using the details below. For account or platform questions, contact the platform operator through its published support channel. A request may require identity verification; applicable rights and response periods depend on the circumstances and relevant law.</p>
             </section>
 
             <section id="children" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">12. Children</h2>
-              <p className="leading-7 text-slate-700">HotelPass is not designed for children to create accounts independently. A parent, guardian, or booking organizer may provide information about a child when arranging a stay or event. The participating hotel should apply the age-related requirements relevant to the service it provides.</p>
+              <p className="leading-7 text-slate-700">The platform is not designed for children to create accounts independently. A parent, guardian, or booking organizer may provide information about a child when arranging a stay or event. The participating hotel should apply the age-related requirements relevant to the service it provides.</p>
             </section>
 
             <section id="changes" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">13. Changes to this notice</h2>
-              <p className="leading-7 text-slate-700">This notice may be updated as HotelPass or its practices change. The current version will be posted here with its effective date. If applicable law requires additional notice or consent, those steps should be taken.</p>
+              <p className="leading-7 text-slate-700">This notice may be updated as the platform or its practices change. The current version will be posted here with its effective date. If applicable law requires additional notice or consent, those steps should be taken.</p>
             </section>
 
             <section id="contact" className="scroll-mt-8 space-y-3">
@@ -154,7 +154,7 @@ const PrivacyPage = () => {
                 {privacyEmail ? <p><strong>{emailSource} email:</strong> <a className="underline" href={`mailto:${privacyEmail}`}>{privacyEmail}</a></p> : <p><strong>Privacy email:</strong> Not provided by this hotel.</p>}
                 {privacyAddress ? <p><strong>{addressSource} address:</strong> {privacyAddress}</p> : <p><strong>Privacy postal address:</strong> Not provided by this hotel.</p>}
               </div>
-              <p className="leading-7 text-slate-700">HotelPass is operated by Special Hospitality Solutions. The operator’s privacy contact details must be added to the platform’s public support information before this notice is treated as complete.</p>
+              <p className="leading-7 text-slate-700">The shared platform technology is operated by Special Hospitality Solutions. The operator’s privacy contact details must be added to the platform’s public support information before this notice is treated as complete.</p>
             </section>
 
             <div className="border-t border-slate-200 pt-6 text-sm leading-6 text-slate-600">
