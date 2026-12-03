@@ -44,7 +44,7 @@ const PrivacyPage = () => {
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">{hotelBrand}</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/80">
-            This notice explains how {hotelBrand} handles information when you use its guest services, including when you sign in with Google.
+            This Privacy Policy explains how {hotelBrand} handles information when you use its guest services, including when you sign in with Google.
           </p>
         </header>
 
