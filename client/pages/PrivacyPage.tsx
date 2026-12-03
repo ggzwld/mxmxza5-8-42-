@@ -98,16 +98,7 @@ const PrivacyPage = () => {
             <section id="sharing" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">5. Sharing and service providers</h2>
               <div className="space-y-3">
-                <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers that support the features you use. Depending on the feature, these providers include:</p>
-                <ul className="list-disc space-y-2 pl-6 leading-7 text-slate-700">
-                  <li><strong>Supabase</strong> for account authentication and application data services.</li>
-                  <li><strong>Google</strong> for Google sign-in.</li>
-                  <li><strong>Flutterwave</strong> for payment processing.</li>
-                  <li><strong>Brevo</strong> for email delivery.</li>
-                  <li><strong>Firebase</strong> for selected backend processing.</li>
-                  <li><strong>Backblaze B2</strong> for uploaded file storage.</li>
-                  <li><strong>Mux</strong> for video delivery.</li>
-                </ul>
+                <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers that support the features you use. Depending on the feature, these may include Supabase for account authentication and application data services, Google for sign-in, Flutterwave for payment processing, Brevo for email delivery, Firebase for selected backend processing, Backblaze B2 for uploaded file storage, and Mux for video delivery. A provider receives information only in connection with the feature it supports; not every provider receives every type of information.</p>
                 <p className="leading-7 text-slate-700">A provider receives information only in connection with the feature it supports; not every provider receives every type of information.</p>
               </div>
               <p className="leading-7 text-slate-700">Information may also be disclosed when required by law, to protect people or the platform, or in connection with a business transfer. Providers may process information under their own terms and in locations that vary by service.</p>
