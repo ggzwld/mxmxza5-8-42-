@@ -23,6 +23,7 @@ const sections = [
 const PrivacyPage = () => {
   const { tenant } = useHotelTenant();
   const hotelName = tenant?.name || "the participating hotel";
+  const hotelBrand = tenant?.name ? `${tenant.name} SPECIAL` : "Hotel SPECIAL";
   const privacyEmail = tenant?.privacyContactEmail || tenant?.contactEmail || null;
   const privacyAddress = tenant?.privacyContactAddress || tenant?.contactAddress || null;
   const emailSource = tenant?.privacyContactEmail ? "Privacy contact" : "Guest contact";
@@ -40,10 +41,10 @@ const PrivacyPage = () => {
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sheraton-gold">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">{hotelName}</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">{hotelBrand}</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/80">
-            This notice explains how {hotelName} handles information when you use its guest services, including when you sign in with Google.
+            This notice explains how {hotelBrand} handles information when you use its guest services, including when you sign in with Google.
           </p>
           <p className="mt-5 text-sm text-white/70">Effective date: [Set date before publication]</p>
         </header>
@@ -62,10 +63,10 @@ const PrivacyPage = () => {
 
           <div className="min-w-0 space-y-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
             <section id="scope" className="scroll-mt-8 space-y-3">
-              <h2 className="text-xl font-semibold text-slate-950">1. About {hotelName} and this notice</h2>
-              <p className="leading-7 text-slate-700">The hotel whose website you are visiting is the guest-facing provider of the hotel services offered there. Those services use shared platform technology operated by <strong>Special Hospitality Solutions</strong>. This notice explains the information practices relevant to the hotel experience and the shared platform.</p>
-              <p className="leading-7 text-slate-700">{hotelName} provides or arranges hotel-specific services and may access information needed to deliver them. Special Hospitality Solutions operates the shared technology and related platform services. The organizations may handle information for different purposes depending on the feature and their arrangements. For questions about a hotel service, contact the hotel; for platform-account questions, contact Special Hospitality Solutions.</p>
-              <p className="leading-7 text-slate-700">The shared platform may serve multiple hotels. The hotel name and contacts shown here are resolved from the active hotel website; they do not change the centrally configured Google sign-in application.</p>
+              <h2 className="text-xl font-semibold text-slate-950">1. About {hotelBrand} and this notice</h2>
+              <p className="leading-7 text-slate-700">The hotel whose website you are visiting is the guest-facing provider of the hotel services offered there. The digital experience is presented as {hotelBrand} and uses shared platform technology operated by <strong>Special Hospitality Solutions</strong>. This notice describes information practices for the hotel services and the shared platform.</p>
+              <p className="leading-7 text-slate-700">{hotelName} provides or arranges hotel-specific services and may access information needed to deliver them. Special Hospitality Solutions operates the shared technology and related platform services. Each organization may handle information for its own purposes, subject to its arrangements and applicable law. For questions about a hotel service, contact the hotel; for platform-account questions, contact Special Hospitality Solutions.</p>
+              <p className="leading-7 text-slate-700">The shared platform may serve multiple hotels. The hotel name and contacts shown here are resolved from the active hotel website. The shared Google sign-in application is configured centrally and is identified separately below.</p>
             </section>
 
             <section id="information" className="scroll-mt-8 space-y-3">
@@ -84,7 +85,7 @@ const PrivacyPage = () => {
 
             <section id="google" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">3. Google sign-in</h2>
-              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns basic account information, such as your name, email address, and profile image when available, to the shared platform used by {hotelName}. The platform uses this information to sign you in and create or update your account.</p>
+              <p className="leading-7 text-slate-700">If you choose Google sign-in, Google authenticates you and returns basic account information, such as your name, email address, and profile image when available, to the shared {hotelBrand} platform. The platform uses this information to sign you in and create or update your account.</p>
               <p className="leading-7 text-slate-700">The permissions requested are shown in Google's sign-in flow. Information received through Google sign-in is used for authentication and the account purposes described here; it is not used for targeted advertising or sold.</p>
               <p className="leading-7 text-slate-700">The shared Google sign-in application is named “HotelSpecial” and is used across participating hotels. This name identifies the shared sign-in application, not the hotel you are visiting. Google’s sign-in screen and privacy-policy link are configured centrally and may not display the hotel-specific context shown on this page.</p>
             </section>
@@ -98,8 +99,7 @@ const PrivacyPage = () => {
             <section id="sharing" className="scroll-mt-8 space-y-3">
               <h2 className="text-xl font-semibold text-slate-950">5. Sharing and service providers</h2>
               <div className="space-y-3">
-                <p className="leading-7 text-slate-700">Information may be shared with {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers that support the features you use. Depending on the feature, these may include Supabase for account authentication and application data services, Google for sign-in, Flutterwave for payment processing, Brevo for email delivery, Firebase for selected backend processing, Backblaze B2 for uploaded file storage, and Mux for video delivery. A provider receives information only in connection with the feature it supports; not every provider receives every type of information.</p>
-                <p className="leading-7 text-slate-700">A provider receives information only in connection with the feature it supports; not every provider receives every type of information.</p>
+                <p className="leading-7 text-slate-700">In connection with the features you use, information may be disclosed to {hotelName} and its authorized personnel, relevant users or counterparties involved in your booking or work activity, and service providers engaged to support those features. Depending on the feature, these providers include Supabase for account authentication and application data services, Google for sign-in, Flutterwave for payment processing, Brevo for email delivery, Firebase for selected backend processing, Backblaze B2 for uploaded file storage, and Mux for video delivery. Each provider receives information only as relevant to the service it provides, and no provider receives every category of information by virtue of this list.</p>
               </div>
               <p className="leading-7 text-slate-700">Information may also be disclosed when required by law, to protect people or the platform, or in connection with a business transfer. Providers may process information under their own terms and in locations that vary by service.</p>
               <p className="leading-7 text-slate-700">We do not sell personal information or use it for targeted advertising.</p>
