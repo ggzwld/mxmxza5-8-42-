@@ -195,7 +195,7 @@ const LoginPage: React.FC = () => {
           <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy mb-[clamp(0.25rem,1dvh,0.5rem)]">
             Most Welcome!
           </h1>
-          <p className="text-muted-foreground">Sign in to your {tenant?.name || "Hotel"} account</p>
+          <p className="text-muted-foreground">Sign in to HotelPass for {tenant?.name || "your hotel"}</p>
         </div>
 
         {/* Error Messages */}

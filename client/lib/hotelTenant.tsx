@@ -9,6 +9,8 @@ export type HotelTenant = {
   contactPhone: string | null;
   contactEmail: string | null;
   contactAddress: string | null;
+  privacyContactEmail: string | null;
+  privacyContactAddress: string | null;
   staffContactPhone: string | null;
   staffContactEmail: string | null;
   staffContactAddress: string | null;
@@ -21,7 +23,7 @@ type HotelTenantState = {
   error: string | null;
 };
 
-const defaultDocumentTitle = "Luxury Hotel - Special Guest Experience";
+const defaultDocumentTitle = "HotelPass | Hotel Guest Services";
 const tenantCacheKey = (hostname: string) => `hotel-tenant:${hostname}`;
 const tenantThemeCacheKey = (hostname: string) => `hotel-theme:${hostname}`;
 
@@ -117,7 +119,7 @@ export function HotelTenantProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (state.loading) return;
-    document.title = state.tenant?.name ? `${state.tenant.name} Special Guest Experience` : defaultDocumentTitle;
+    document.title = state.tenant?.name ? `${state.tenant.name} | HotelPass` : defaultDocumentTitle;
   }, [state.loading, state.tenant]);
 
   useLayoutEffect(() => {

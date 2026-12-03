@@ -7,7 +7,7 @@ import { Input } from "../components/ui/input";
 import { useHotelTenant } from "../lib/hotelTenant";
 import { useSupabaseAuth } from "../lib/supabase";
 
-const emptyContact = { phone: "", email: "", address: "", staffPhone: "", staffEmail: "", staffAddress: "" };
+const emptyContact = { phone: "", email: "", address: "", privacyEmail: "", privacyAddress: "", staffPhone: "", staffEmail: "", staffAddress: "" };
 type ContactField = keyof typeof emptyContact;
 
 const HotelDetailsManagementPage = () => {
@@ -25,6 +25,8 @@ const HotelDetailsManagementPage = () => {
       phone: tenant.contactPhone || "",
       email: tenant.contactEmail || "",
       address: tenant.contactAddress || "",
+      privacyEmail: tenant.privacyContactEmail || "",
+      privacyAddress: tenant.privacyContactAddress || "",
       staffPhone: tenant.staffContactPhone || "",
       staffEmail: tenant.staffContactEmail || "",
       staffAddress: tenant.staffContactAddress || "",
@@ -55,7 +57,7 @@ const HotelDetailsManagementPage = () => {
       });
       const payload = await response.json().catch(() => null) as { error?: string } | null;
       if (!response.ok) throw new Error(payload?.error || "Hotel details could not be saved.");
-      setNotice("Hotel details saved. Reload the page to see them in the footer.");
+      setNotice("Hotel details saved. Reload the page to see the updated privacy contact.");
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Hotel details could not be saved.");
     } finally {
@@ -78,6 +80,7 @@ const HotelDetailsManagementPage = () => {
     {tenantError && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-4 text-sm text-destructive">{tenantError}</p>}
     {error && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-4 text-sm text-destructive">{error}</p>}
     {notice && <p role="status" className="mb-4 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-900">{notice}</p>}
+    {authorized && (!tenant?.privacyContactEmail || !tenant?.privacyContactAddress) && <p className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">Complete the privacy contact details below so guests can reach {tenant?.name || "your hotel"} about this policy. Until added, the policy uses the guest contact email and address where available.</p>}
     {!authorized ? <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">Only a hotel manager can edit these details.</p> : <Card>
       <CardHeader><CardTitle>Contact information</CardTitle></CardHeader>
       <CardContent>
@@ -87,6 +90,12 @@ const HotelDetailsManagementPage = () => {
             {renderField("phone", "Phone", "+256 000 000000", 40)}
             {renderField("email", "Email", "reservations@hotel.example", 320, "email")}
             {renderField("address", "Address", "Street, city, country", 300)}
+          </fieldset>
+          <fieldset className="grid gap-4 rounded-lg border border-slate-200 p-4">
+            <legend className="px-1 text-sm font-semibold">Privacy policy contact details</legend>
+            <p className="text-xs text-muted-foreground">These appear on the public HotelPass privacy policy for {tenant?.name || "this hotel"}. Leave either blank to use the guest contact detail for that field.</p>
+            {renderField("privacyEmail", "Privacy email", "privacy@yourhotel.example", 320, "email")}
+            {renderField("privacyAddress", "Privacy postal address", "Street, city, country", 300)}
           </fieldset>
           <fieldset className="grid gap-4">
             <legend className="mb-2 text-sm font-semibold">Staff and worker contact details</legend>

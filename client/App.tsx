@@ -31,6 +31,7 @@ import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import PrivacyDraftPage from "./pages/PrivacyDraftPage";
 import TasksPage from "./pages/TasksPage";
 import ReportsPage from "./pages/ReportsPage";
 import AccountsPage from "./pages/AccountsPage";
@@ -245,6 +246,7 @@ function AppShell() {
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/privacy-draft" element={<PrivacyDraftPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/tasks/*" element={<TasksPage />} />

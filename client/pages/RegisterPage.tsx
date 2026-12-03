@@ -692,10 +692,10 @@ const RegisterPage: React.FC = () => {
     <div className="space-y-6">
       <div className="text-center mb-8">
         <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
-          Create Your Special Account
+          Create Your HotelPass Account
         </h2>
         <p className="text-muted-foreground">
-          Join the Sheraton Special family and unlock exclusive privileges
+          Join HotelPass to access guest services from your hotel
         </p>
       </div>
 
@@ -1301,7 +1301,7 @@ const RegisterPage: React.FC = () => {
 
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
-          Welcome to Sheraton Special!
+          Welcome to HotelPass!
         </h2>
         <p className="text-muted-foreground">
           Your account has been created successfully
